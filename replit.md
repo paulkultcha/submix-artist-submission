@@ -1,0 +1,105 @@
+# Course Submission Form - Submix Marketplace
+
+## Overview
+
+This is a course submission platform for Submix.io Marketplace, enabling music educators and professionals to submit their courses for listing. The application features a comprehensive multi-section form that collects instructor information, course details, scheduling, pricing, and media assets. Submissions are stored in Notion for review, with images uploaded to Google Drive.
+
+## User Preferences
+
+Preferred communication style: Simple, everyday language.
+
+## System Architecture
+
+### Frontend Architecture
+
+**Technology Stack:**
+- **Framework:** React with TypeScript, using Vite as the build tool
+- **Routing:** Wouter (lightweight client-side routing)
+- **State Management:** React Hook Form for form state, TanStack Query for server state
+- **UI Components:** Shadcn/ui component library built on Radix UI primitives
+- **Styling:** Tailwind CSS with custom design system
+
+**Design Philosophy:**
+- Progressive disclosure with logical form sections
+- Real-time validation and immediate feedback
+- Accessibility-first approach with ARIA labels and keyboard navigation
+- Mobile-responsive design following the "new-york" Shadcn style
+
+**Key Components:**
+- `CharacterCountInput`: Reusable input with character limit tracking and validation
+- `ImageUpload`: Drag-and-drop image uploader with dimension validation
+- Form validation using Zod schemas with react-hook-form integration
+
+### Backend Architecture
+
+**Technology Stack:**
+- **Runtime:** Node.js with Express.js
+- **Language:** TypeScript with ES modules
+- **File Upload:** Multer for multipart form data handling
+- **Image Processing:** Sharp for image validation and manipulation
+
+**API Structure:**
+- Single POST endpoint `/api/course-submission` handles form submission
+- Multipart form data with up to 3 image uploads (instructor, hero, page images)
+- Form data validation using Zod schemas shared between client and server
+
+**Design Decisions:**
+- Form data sent as JSON in request body, separate from file uploads
+- Server-side validation mirrors client-side validation for security
+- Image dimension validation happens server-side before upload
+
+### Data Storage Solutions
+
+**Database:**
+- **ORM:** Drizzle ORM configured for PostgreSQL
+- **Schema:** Single `course_submissions` table with comprehensive fields for all form data
+- **Migration Strategy:** Schema-first approach with migrations in `./migrations` directory
+
+**Key Schema Decisions:**
+- Array fields (weekDays) stored as PostgreSQL arrays
+- Timestamps for submission tracking
+- Optional Notion page ID for linking to external documentation
+- Image URLs stored after successful Google Drive upload
+
+### External Dependencies
+
+**Google Drive Integration:**
+- Used for storing uploaded course images (instructor photos, hero images, page images)
+- Images organized in subfolders by instructor name
+- OAuth2 authentication via Replit Connectors
+- Client initialization with token refresh logic
+
+**Notion Integration:**
+- Course submission data stored as pages in a Notion database
+- OAuth2 authentication via Replit Connectors
+- Each submission creates a new Notion page with all form fields
+- Notion page ID stored back in database for reference
+
+**Replit Connectors:**
+- Centralized authentication system for Google Drive and Notion
+- Token refresh handled automatically
+- Environment-based configuration (REPL_IDENTITY for development, WEB_REPL_RENEWAL for production)
+
+**Authentication Flow:**
+- Connections configured via Replit's connector infrastructure
+- Access tokens retrieved on-demand with automatic caching
+- Token expiry checked before use, refreshed when needed
+
+### Form Validation Strategy
+
+**Client-Side:**
+- Real-time character count feedback
+- Immediate validation on blur
+- Image dimension checking before upload
+- Required field enforcement
+
+**Server-Side:**
+- Zod schema validation for all form fields
+- File type and size limits enforced by Multer
+- Image dimension validation using Sharp
+- Prevents submission of invalid data
+
+**Shared Schema:**
+- Single source of truth in `shared/schema.ts`
+- Used by both client and server for consistency
+- Ensures type safety across the full stack

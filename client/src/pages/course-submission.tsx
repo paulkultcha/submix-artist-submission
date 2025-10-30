@@ -101,6 +101,49 @@ export default function CourseSubmission() {
     }
   };
 
+  // Check if required fields are filled
+  const isFormComplete = () => {
+    const requiredTextFields = [
+      formData.firstName,
+      formData.lastName,
+      formData.instructorName,
+      formData.instructorBio,
+      formData.courseName,
+      formData.courseDescriptionShort,
+      formData.courseDescriptionLong,
+      formData.courseLanguage,
+      formData.courseLevel,
+      formData.maxStudents,
+      formData.courseFormat,
+      formData.startTime,
+      formData.timezone,
+      formData.courseLength,
+      formData.courseCost,
+      formData.payoutOption,
+      formData.payoutDetails,
+    ];
+
+    // Check all required text fields
+    if (!requiredTextFields.every(field => field && String(field).trim())) {
+      return false;
+    }
+
+    // Check start date
+    if (!formData.startDate) return false;
+
+    // Check instructor image
+    if (!imageFiles.instructor) return false;
+
+    // Check conditional fields for Multiple Classes
+    if (formData.courseFormat === "Multiple Classes") {
+      if (!formData.numberOfClasses || !formData.classesPerWeek || formData.weekDays.length === 0) {
+        return false;
+      }
+    }
+
+    return true;
+  };
+
   const validate = () => {
     const newErrors: Record<string, string> = {};
 
@@ -681,7 +724,7 @@ export default function CourseSubmission() {
           <div className="mt-12 flex justify-center">
             <Button
               type="submit"
-              disabled={isSubmitting || isSuccess}
+              disabled={isSubmitting || isSuccess || !isFormComplete()}
               className="h-14 min-w-64 text-base font-semibold"
               data-testid="button-submit"
             >
