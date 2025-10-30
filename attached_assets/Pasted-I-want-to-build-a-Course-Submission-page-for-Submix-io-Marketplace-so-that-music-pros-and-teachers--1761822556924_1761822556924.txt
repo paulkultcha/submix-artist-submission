@@ -1,0 +1,207 @@
+I want to build a Course Submission page for Submix.io/Marketplace, so that music pros and teachers can offer courses with us. 
+
+Design and UX:
+* We will use the CSS, fonts and general design and style guides already used on Submix.io and Submix.io/marketplace. Please make sure you use the existing ones. These were previously used and shared for the Submix Affiliate program
+Use the Submix Stacked logo that I previously submitted for the Submix Affiliate program.
+
+
+Technology
+* Please use the existing tech stack for Submix.io, as previously scanned for the Submix Affiliate Program, to build this form and services.
+* Please use the Submix Notion account for all the text field information storage. I can provide API access.
+
+Coding requirements:
+* Please make sure that all the questions answered are clearly captured in the Notion output
+* Images uploaded will need to be stored in the specified Google Drive folder. A sub-folder will be created based on the instructor name previously completed in the form. The images themselves will need to be labeled with a combination of the Instructor Name and Image Name, as taken from the Form Fields completed (example: instructor-name_instructor-image.png).
+
+
+The Form Input Items are:
+
+1) Entry Field for First Name
+- Inside the Form Box It will say "First Name" until someone starts to enter it
+- Underneath in small font it needs to have a Character Count Link call out that shows the amount of Characters in the form and the Limit, displayed as "X of Y Character Limit" 
+- X = the number of characters currently entered in the Form
+- Y = 50 Characters (eg. The Limit)
+- The form should not allow people to enter more characters than the Y value for the character limit.
+- The prompt text displayed in the form should not trigger the character count. This will be only there to prompt people what to enter. If they delete their text the prompt text should reappear.
+- This question is mandatory (eg. Must be filled out to submit the form)
+
+
+2) Entry Field for Last Name
+- Inside the Form Box It will say "Last Name" until someone starts to enter it
+- Underneath in small font it needs to have a Character Count Link call out that shows the amount of Characters in the form and the Limit, displayed as "X of Y Character Limit" 
+- X = the number of characters currently entered in the Form
+- Y = 50 Characters (eg. The Limit)
+- The form should not allow people to enter more characters than the Y value for the character limit.
+- The prompt text displayed in the form should not trigger the character count. This will be only there to prompt people what to enter. If they delete their text the prompt text should reappear.
+- This question is mandatory (eg. Must be filled out to submit the form)
+
+
+3) Entry Field for Instructors Name
+- Inside the Form Box It will say "Instructors Name" until someone starts to enter it
+- Underneath in small font it needs to have a Character Count Link call out that shows the amount of Characters in the form and the Limit, displayed as "X of Y Character Limit" 
+- X = the number of characters currently entered in the Form
+- Y = 50 Characters (eg. The Limit)
+- The form should not allow people to enter more characters than the Y value for the character limit.
+- The prompt text displayed in the form should not trigger the character count. This will be only there to prompt people what to enter. If they delete their text the prompt text should reappear.
+- This question is mandatory (eg. Must be filled out to submit the form)
+
+
+3) Entry Field for Instructors Bio
+- Inside the Form Box It will say "Instructors Bio" until someone starts to enter it
+- Underneath in small font it needs to have a Character Count Link call out that shows the amount of Characters in the form and the Limit, displayed as "X of Y Character Limit" 
+- X = the number of characters currently entered in the Form
+- Y = 300 Characters (eg. The Limit)
+- The form should not allow people to enter more characters than the Y value for the character limit.
+- The prompt text displayed in the form should not trigger the character count. This will be only there to prompt people what to enter. If they delete their text the prompt text should reappear.
+- This question is mandatory (eg. Must be filled out to submit the form)
+
+
+4) Entry Field for Course Name
+- Inside the Form Box It will say "Course Name" until someone starts to enter it
+- Underneath in small font it needs to have a Character Count Link call out that shows the amount of Characters in the form and the Limit, displayed as "X of Y Character Limit" 
+- X = the number of characters currently entered in the Form
+- Y = 50 Characters (eg. The Limit)
+- The form should not allow people to enter more characters than the Y value for the character limit.
+- The prompt text displayed in the form should not trigger the character count. This will be only there to prompt people what to enter. If they delete their text the prompt text should reappear.
+- This question is mandatory (eg. Must be filled out to submit the form)
+
+
+5) Entry Field for Course Description (Short)
+- Inside the Form Box It will say "Course Description (Short)" until someone starts to enter it
+- Underneath in small font it needs to have a Character Count Link call out that shows the amount of Characters in the form and the Limit, displayed as "X of Y Character Limit" 
+- X = the number of characters currently entered in the Form
+- Y = 250 Characters (eg. The Limit)
+- The form should not allow people to enter more characters than the Y value for the character limit.
+- The prompt text displayed in the form should not trigger the character count. This will be only there to prompt people what to enter. If they delete their text the prompt text should reappear.
+- This question is mandatory (eg. Must be filled out to submit the form)
+
+
+6) Entry Field for Course Description (Long)
+- Inside the Form Box It will say "Course Description (Long)" until someone starts to enter it
+- Underneath in small font it needs to have a Character Count Link call out that shows the amount of Characters in the form and the Limit, displayed as "X of Y Character Limit" 
+- X = the number of characters currently entered in the Form
+- Y = 1400 Characters (eg. The Limit)
+- The form should not allow people to enter more characters than the Y value for the character limit.
+- The prompt text displayed in the form should not trigger the character count. This will be only there to prompt people what to enter. If they delete their text the prompt text should reappear.
+- This question is mandatory (eg. Must be filled out to submit the form)
+
+
+7) Entry Field for Course Language
+- Title will say "Course Language" 
+- Underneath there will be a drop down box for language selection
+- The Choices will be: English, French, German, Italian, Portuguese, Spanish, Other
+- This question is mandatory (eg. Must be filled out to submit the form)
+
+
+8) Entry Field for Course Level
+- Title will say "Course Level" 
+- Underneath there will be a drop down box for Course Level selection
+- The Choices will be: Beginner, Intermediate, Advanced, All Levels
+- This question is mandatory (eg. Must be filled out to submit the form)
+
+
+9) Entry Field for Maximum Number of Students
+- Title heading above the form box is "Total Number of Students"
+- smaller Subtitle will say "Max 50 students"
+- There will be a two character wide form box.
+- The form box can only accept numeric characters.
+- This question is mandatory (eg. Must be filled out to submit the form)
+
+10) Course Format
+- Title heading is "Course Format"
+- There will be two Radio Buttons side by side
+- The first Radio Button will say "Single Class"
+- The second Radio Button will say "Multiple Classes"
+- Form Fields 11), 12), 13) will be greyed out and on be required to be filled out if someone chooses "Multiple Classes" 
+- This question is mandatory (eg. Must be filled out to submit the form)
+
+11) Number of Classes
+- Title heading is "Number of Classes"
+- smaller Subtitle will say "Max 24 Classes"
+- There will be a two character wide form box.
+- The form box can only accept numeric characters.
+- This question is mandatory (eg. Must be filled out to submit the form)
+
+
+12) How Many Classes Per Week
+- Title heading is "How Many Classes / Week"
+- There will be a drop down menu
+- Selection will range from 1 to 7
+- This question is mandatory (eg. Must be filled out to submit the form)
+
+
+13) Which Day(s) In The Week
+- Title "Which Day(s) In The Week"
+- The form will use 7 check boxes
+- The check box Titles will be: Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday
+- The amount of boxes allowed to be checked will be controlled by question 12), How Many Classes Per Week.
+- This question is mandatory (eg. Must be filled out to submit the form)
+
+
+14) Course Start Date
+- Form will have a calendar selector to choose the date
+- The form Will start from tomorrows date, with any previous date greyed out and unable to select
+- the calendar should provide date, month and year
+- This question is mandatory (eg. Must be filled out to submit the form)
+
+
+15) Course Starting Time
+- Title heading above the form box is "Course Starting Time"
+- It will use a two Drop Down Menus, side by side
+- The first drop down menu will show a range of times using the 24 hour clock format, with 15 minute increments
+- The second drop down menu will show the list of global time zones to select from
+
+
+16) Course Time Length
+- Title heading above the form box is "Course Time Length"
+- smaller Subtitle will say "Time is in minutes."
+- There will be a three character wide form box.
+- The form box can only accept numeric characters.
+- This question is mandatory (eg. Must be filled out to submit the form)
+
+
+17) Course Cost
+- Title "Total Course Cost / Student"
+- Subtitle will be "Courses are billed in $ USD"
+- Form field will include a $ sign automatically as we charge in USD
+- Form field will have 6 numbers total, allowing up to 4 characters before a period to track dollar amounts and then allowing two more characters after the period to track cents.
+ There will be a 7 character wide form box to allow the format of 4 numbers, a period "." And 2 numbers
+- The form box can only accept numeric characters and one period "."
+- This question is mandatory (eg. Must be filled out to submit the form)
+
+
+18) Payout Options
+- Title "Payout Options"
+- This form will have two fields - a Radio Button and a text field
+- Radio Button with 3 button choices
+- The choices are: Stripe, PayPal, Other
+- Text entry Form underneath
+- Text in entry form field will say "enter Stripe or PayPal account ID/Email or let us know payment info
+- Allow up to 200 characters in this form
+- This question is mandatory (eg. Must be filled out to submit the form)
+
+
+19) Instructor Image Upload 
+- Title "Instructor Image Upload"
+- Subtitle "image must be in .PNG or .JPG format and be 280 x 280 pixels in size"
+- have an image upload button that can allow people to select an image and upload it to us.
+- Verify that the image is a .PNG or .JPG format and that it is 280 x 280 pixels in size (1:1 ratio)
+- This question is mandatory (eg. Must be filled out to submit the form)
+
+
+20) Course Hero Image
+- Title "Course Hero Image (Optional)"
+- Subtitle "image must be in .PNG or .JPG format and be 800 x 800 pixels in size"
+- have an image upload button that can allow people to select an image and upload it to us.
+- Verify that the image is a .PNG or .JPG format and that it is 800 x 800 pixels in size (1:1 ratio)
+- This question is Optional (eg. The form can be completed even if this is not submitted)
+
+
+21) Course Page Image
+- Title "Course Page Image (Optional)"
+- Subtitle "image must be in .PNG or .JPG format and be 1732 x 976 pixels in size"
+- have an image upload button that can allow people to select an image and upload it to us.
+- Verify that the image is a .PNG or .JPG format and that it is 1732 x 976 pixels in size (16:9 ratio)
+- This question is Optional (eg. The form can be completed even if this is not submitted)
+
+22) Finally there needs to be a Submit button to submit all the information above.
