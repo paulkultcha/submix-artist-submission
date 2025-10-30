@@ -272,12 +272,14 @@ export default function CourseSubmission() {
         {/* Header */}
         <div className="text-center mb-12">
           <div className="flex justify-center mb-6">
-            <div className="h-12 w-auto flex items-center justify-center">
-              <span className="text-2xl font-bold text-primary">SUBMIX</span>
-            </div>
+            <img 
+              src="/logo-submix.png" 
+              alt="Submix Logo" 
+              className="h-16 w-auto"
+            />
           </div>
           <h1 className="text-4xl font-bold text-foreground mb-4">
-            Course Submission
+            Submix Course Submission
           </h1>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
             Share your music expertise with students worldwide. Complete this form to submit your course for review.

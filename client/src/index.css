@@ -2,6 +2,42 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Aktiv Grotesk Font Family */
+@font-face {
+  font-family: 'Aktiv Grotesk';
+  src: url('/fonts/Aktiv Grotesk Regular.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Aktiv Grotesk';
+  src: url('/fonts/Aktiv Grotesk Italic.otf') format('opentype');
+  font-weight: 400;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: 'Aktiv Grotesk';
+  src: url('/fonts/Aktiv Grotesk Medium.otf') format('opentype');
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Aktiv Grotesk';
+  src: url('/fonts/Aktiv Grotesk SemiBold.otf') format('opentype');
+  font-weight: 600;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Aktiv Grotesk';
+  src: url('/fonts/Aktiv Grotesk Bold.otf') format('opentype');
+  font-weight: 700;
+  font-style: normal;
+}
+
 /* LIGHT MODE */
 :root {
   --button-outline: rgba(0,0,0, .10);
@@ -48,9 +84,9 @@
 
   --popover-border: 220 10% 88%;
 
-  --primary: 222 78% 48%;
+  --primary: 17 100% 50%; /* Submix Orange #ff4d00 */
 
-  --primary-foreground: 0 0% 98%;
+  --primary-foreground: 0 0% 100%;
 
   --secondary: 220 10% 90%;
 
@@ -76,7 +112,7 @@
   --chart-4: 45 93% 47%;
   --chart-5: 340 75% 55%;
 
-  --font-sans: Open Sans, sans-serif;
+  --font-sans: 'Aktiv Grotesk', ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-serif: Georgia, serif;
   --font-mono: Menlo, monospace;
   --radius: .5rem; /* 8px */
@@ -166,9 +202,9 @@
 
   --popover-border: 220 6% 19%;
 
-  --primary: 222 78% 48%;
+  --primary: 17 100% 50%; /* Submix Orange #ff4d00 */
 
-  --primary-foreground: 0 0% 98%;
+  --primary-foreground: 0 0% 100%;
 
   --secondary: 220 8% 18%;
 

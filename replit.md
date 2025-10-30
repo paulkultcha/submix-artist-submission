@@ -31,8 +31,10 @@ Preferred communication style: Simple, everyday language.
 - Form validation using Zod schemas with react-hook-form integration
 
 **Recent Updates (October 30, 2025):**
-- Added image preview and crop/resize tools - users can now upload images of any size and crop/resize them to meet exact dimension requirements (280×280px, 800×800px, 1732×976px)
+- Added image preview and crop/resize tools - users can now upload images of any size and crop/resize them to meet exact dimension requirements (280×280px, 800×280px, 1732×976px)
 - Image cropper maintains correct aspect ratios and automatically resizes to target dimensions
+- Implemented Submix branding: added Submix logo, Aktiv Grotesk font family, and updated color scheme to use Submix orange (#ff4d00) as primary color
+- Updated page header to display "Submix Course Submission" with logo
 
 ### Backend Architecture
 
@@ -110,10 +112,18 @@ Preferred communication style: Simple, everyday language.
 
 ### Email Notifications (Pending)
 
-**Status:** User dismissed Resend integration setup. 
+**Status:** User wants to use SendGrid but dismissed the integration setup. 
 
 **Options for Implementation:**
-1. User provides API key for email service (Resend, SendGrid, etc.) to be stored as secrets
-2. Implement later with direct integration
+1. User provides SendGrid API key to be stored as secrets for manual integration
+2. Setup SendGrid connector via Replit integrations later
 
-**Note:** Email notification feature requested to send notifications to admins and instructors upon course submission.
+**Note:** Email notification feature requested to send notifications to admins and instructors upon successful course submission.
+
+### Branding & Design
+
+**Submix Visual Identity:**
+- **Logo:** Submix Black Stacked logo displayed at top of form
+- **Typography:** Aktiv Grotesk font family (Regular, Medium, SemiBold, Bold weights)
+- **Primary Color:** Submix Orange (#ff4d00 / HSL 17 100% 50%)
+- **Design System:** Follows Submix's core CSS design tokens for consistency
