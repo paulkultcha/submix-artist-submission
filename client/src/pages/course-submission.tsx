@@ -647,6 +647,20 @@ export default function CourseSubmission() {
                     }
                     handleInputChange("courseCost", formatted);
                   }}
+                  onBlur={(e) => {
+                    const value = e.target.value;
+                    if (value && !value.includes('.')) {
+                      handleInputChange("courseCost", value + '.00');
+                    } else if (value && value.includes('.')) {
+                      const parts = value.split('.');
+                      const decimals = parts[1] || '';
+                      if (decimals.length === 0) {
+                        handleInputChange("courseCost", parts[0] + '.00');
+                      } else if (decimals.length === 1) {
+                        handleInputChange("courseCost", parts[0] + '.' + decimals + '0');
+                      }
+                    }
+                  }}
                   className="h-12 pl-8"
                   placeholder="99.99"
                   data-testid="input-course-cost"

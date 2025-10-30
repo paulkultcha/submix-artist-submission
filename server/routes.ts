@@ -34,6 +34,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       // Validate form data
       const validationResult = insertCourseSubmissionSchema.safeParse(formData);
       if (!validationResult.success) {
+        console.error('Validation failed:', JSON.stringify(validationResult.error.errors, null, 2));
         return res.status(400).json({
           error: 'Validation failed',
           details: validationResult.error.errors
