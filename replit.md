@@ -27,8 +27,12 @@ Preferred communication style: Simple, everyday language.
 
 **Key Components:**
 - `CharacterCountInput`: Reusable input with character limit tracking and validation
-- `ImageUpload`: Drag-and-drop image uploader with dimension validation
+- `ImageUpload`: Drag-and-drop image uploader with dimension validation, crop/resize functionality using react-image-crop
 - Form validation using Zod schemas with react-hook-form integration
+
+**Recent Updates (October 30, 2025):**
+- Added image preview and crop/resize tools - users can now upload images of any size and crop/resize them to meet exact dimension requirements (280×280px, 800×800px, 1732×976px)
+- Image cropper maintains correct aspect ratios and automatically resizes to target dimensions
 
 ### Backend Architecture
 
@@ -103,3 +107,13 @@ Preferred communication style: Simple, everyday language.
 - Single source of truth in `shared/schema.ts`
 - Used by both client and server for consistency
 - Ensures type safety across the full stack
+
+### Email Notifications (Pending)
+
+**Status:** User dismissed Resend integration setup. 
+
+**Options for Implementation:**
+1. User provides API key for email service (Resend, SendGrid, etc.) to be stored as secrets
+2. Implement later with direct integration
+
+**Note:** Email notification feature requested to send notifications to admins and instructors upon course submission.
