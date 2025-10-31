@@ -67,7 +67,13 @@ export const insertCourseSubmissionSchema = createInsertSchema(courseSubmissions
   startTime: z.string(),
   timezone: z.string(),
   courseLength: z.number().min(1),
-  courseCost: z.string().regex(/^\d{1,4}\.\d{2}$/),
+  courseCost: z.string().regex(/^\d{1,4}\.\d{2}$/).refine(
+    (val) => {
+      const cost = parseFloat(val);
+      return cost === 0 || cost >= 10;
+    },
+    { message: "Course cost must be $0.00 (free) or at least $10.00" }
+  ),
   payoutOption: z.enum(["Stripe", "PayPal", "Other"]),
   payoutDetails: z.string().min(1).max(200),
   instructorImageUrl: z.string(),

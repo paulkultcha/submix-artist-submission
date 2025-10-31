@@ -63,6 +63,7 @@ export default function CourseSubmission() {
     timezone: "",
     courseLength: "",
     courseCost: "",
+    isFree: false,
     payoutOption: "" as "Stripe" | "PayPal" | "Other" | "",
     payoutDetails: "",
   });
@@ -176,8 +177,16 @@ export default function CourseSubmission() {
       newErrors.courseLength = "Course length in minutes is required";
     }
 
+    // Validate course cost
     if (!formData.courseCost.match(/^\d{1,4}\.\d{2}$/)) {
       newErrors.courseCost = "Enter a valid price (e.g., 99.99)";
+    } else {
+      const costValue = parseFloat(formData.courseCost);
+      if (formData.isFree && costValue !== 0) {
+        newErrors.courseCost = "Free courses must be $0.00";
+      } else if (!formData.isFree && costValue < 10) {
+        newErrors.courseCost = "Paid courses must be at least $10.00";
+      }
     }
 
     if (!formData.payoutOption) newErrors.payoutOption = "Payout option is required";
@@ -632,39 +641,83 @@ export default function CourseSubmission() {
 
             <div className="space-y-2">
               <Label className="text-sm font-semibold uppercase tracking-wide">Total Course Cost / Student</Label>
-              <p className="text-xs text-muted-foreground">Courses are billed in $ USD</p>
-              <div className="relative w-48">
-                <span className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground">$</span>
-                <Input
-                  type="text"
-                  value={formData.courseCost}
-                  onChange={(e) => {
-                    const value = e.target.value.replace(/[^\d.]/g, '');
-                    const parts = value.split('.');
-                    let formatted = parts[0].slice(0, 4);
-                    if (parts.length > 1) {
-                      formatted += '.' + parts[1].slice(0, 2);
-                    }
-                    handleInputChange("courseCost", formatted);
-                  }}
-                  onBlur={(e) => {
-                    const value = e.target.value;
-                    if (value && !value.includes('.')) {
-                      handleInputChange("courseCost", value + '.00');
-                    } else if (value && value.includes('.')) {
+              <p className="text-xs text-muted-foreground">Courses are billed in $ USD. Min cost is $10. If it's a free course, check Free.</p>
+              <div className="flex items-center gap-4">
+                <div className="relative w-48">
+                  <span className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground">$</span>
+                  <Input
+                    type="text"
+                    value={formData.courseCost}
+                    onChange={(e) => {
+                      const value = e.target.value.replace(/[^\d.]/g, '');
                       const parts = value.split('.');
-                      const decimals = parts[1] || '';
-                      if (decimals.length === 0) {
-                        handleInputChange("courseCost", parts[0] + '.00');
-                      } else if (decimals.length === 1) {
-                        handleInputChange("courseCost", parts[0] + '.' + decimals + '0');
+                      let formatted = parts[0].slice(0, 4);
+                      if (parts.length > 1) {
+                        formatted += '.' + parts[1].slice(0, 2);
                       }
-                    }
-                  }}
-                  className="h-12 pl-8"
-                  placeholder="99.99"
-                  data-testid="input-course-cost"
-                />
+                      handleInputChange("courseCost", formatted);
+                    }}
+                    onBlur={(e) => {
+                      let value = e.target.value;
+                      
+                      // Auto-format to 2 decimal places
+                      if (value && !value.includes('.')) {
+                        value = value + '.00';
+                        handleInputChange("courseCost", value);
+                      } else if (value && value.includes('.')) {
+                        const parts = value.split('.');
+                        const decimals = parts[1] || '';
+                        if (decimals.length === 0) {
+                          value = parts[0] + '.00';
+                          handleInputChange("courseCost", value);
+                        } else if (decimals.length === 1) {
+                          value = parts[0] + '.' + decimals + '0';
+                          handleInputChange("courseCost", value);
+                        }
+                      }
+                      
+                      // Validate the formatted value
+                      if (value && value.match(/^\d{1,4}\.\d{2}$/)) {
+                        const costValue = parseFloat(value);
+                        const newErrors = { ...errors };
+                        
+                        if (formData.isFree && costValue !== 0) {
+                          newErrors.courseCost = "Free courses must be $0.00";
+                        } else if (!formData.isFree && costValue < 10 && costValue !== 0) {
+                          newErrors.courseCost = "Paid courses must be at least $10.00";
+                        } else {
+                          delete newErrors.courseCost;
+                        }
+                        
+                        setErrors(newErrors);
+                      }
+                    }}
+                    disabled={formData.isFree}
+                    className="h-12 pl-8"
+                    placeholder="99.99"
+                    data-testid="input-course-cost"
+                  />
+                </div>
+                <div className="flex items-center gap-2">
+                  <Checkbox
+                    id="free-course"
+                    checked={formData.isFree}
+                    onCheckedChange={(checked) => {
+                      handleInputChange("isFree", checked === true);
+                      if (checked === true) {
+                        handleInputChange("courseCost", "0.00");
+                        // Clear any cost validation errors when marking as free
+                        const newErrors = { ...errors };
+                        delete newErrors.courseCost;
+                        setErrors(newErrors);
+                      } else if (formData.courseCost === "0.00") {
+                        handleInputChange("courseCost", "");
+                      }
+                    }}
+                    data-testid="checkbox-free-course"
+                  />
+                  <Label htmlFor="free-course" className="cursor-pointer font-normal">Free</Label>
+                </div>
               </div>
               {errors.courseCost && <p className="text-xs text-destructive">{errors.courseCost}</p>}
             </div>
