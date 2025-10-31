@@ -5,6 +5,7 @@ import sharp from "sharp";
 import { validateImage } from "./utils/image-validation";
 import { uploadImageToDrive } from "./integrations/google-drive";
 import { createCourseSubmissionInNotion } from "./integrations/notion";
+import { sendAdminNotification, sendInstructorConfirmation } from "./integrations/sendgrid";
 import { insertCourseSubmissionSchema } from "@shared/schema";
 
 const upload = multer({
@@ -156,7 +157,32 @@ export async function registerRoutes(app: Express): Promise<Server> {
       // Create entry in Notion
       const notionPageId = await createCourseSubmissionInNotion(submissionData);
 
-      // Return success response
+      // Send email notifications (fire-and-forget - don't block response or fail submission)
+      const emailData = {
+        instructorName: formData.instructorName,
+        courseName: formData.courseName,
+        firstName: formData.firstName,
+        lastName: formData.lastName,
+        courseCost: formData.courseCost,
+        courseFormat: formData.courseFormat,
+        startDate: formData.startDate,
+      };
+
+      // Fire and forget - don't await
+      Promise.allSettled([
+        sendAdminNotification(emailData),
+        // Note: instructor confirmation would be sent here if we collect instructor email
+        // sendInstructorConfirmation({ ...emailData, instructorEmail: formData.instructorEmail })
+      ]).then(results => {
+        results.forEach((result, index) => {
+          if (result.status === 'rejected') {
+            const emailType = index === 0 ? 'admin' : 'instructor';
+            console.error(`Failed to send ${emailType} notification email:`, result.reason);
+          }
+        });
+      });
+
+      // Return success response immediately
       res.json({
         success: true,
         message: 'Course submitted successfully',

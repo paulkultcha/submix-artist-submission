@@ -30,11 +30,12 @@ Preferred communication style: Simple, everyday language.
 - `ImageUpload`: Drag-and-drop image uploader with dimension validation, crop/resize functionality using react-image-crop
 - Form validation using Zod schemas with react-hook-form integration
 
-**Recent Updates (October 30, 2025):**
+**Recent Updates (October 31, 2025):**
 - Added image preview and crop/resize tools - users can now upload images of any size and crop/resize them to meet exact dimension requirements (280×280px, 800×280px, 1732×976px)
 - Image cropper maintains correct aspect ratios and automatically resizes to target dimensions
 - Implemented Submix branding: added Submix logo, Aktiv Grotesk font family, and updated color scheme to use Submix orange (#ff4d00) as primary color
 - Updated page header to display "Submix Course Submission" with logo
+- Added Free course checkbox and $10 minimum validation - courses can be marked as free ($0.00) or must cost at least $10.00 with real-time validation feedback
 
 ### Backend Architecture
 
@@ -110,15 +111,23 @@ Preferred communication style: Simple, everyday language.
 - Used by both client and server for consistency
 - Ensures type safety across the full stack
 
-### Email Notifications (Pending)
+### Email Notifications
 
-**Status:** User wants to use SendGrid but dismissed the integration setup. 
+**Status:** Implemented using SendGrid (@sendgrid/mail package)
 
-**Options for Implementation:**
-1. User provides SendGrid API key to be stored as secrets for manual integration
-2. Setup SendGrid connector via Replit integrations later
+**Implementation Details:**
+- Sends admin notification email after successful course submission
+- Uses Submix-branded HTML email templates with orange (#ff4d00) accent color
+- Gracefully handles missing SENDGRID_API_KEY (logs warning, doesn't fail submission)
+- Email sending is non-blocking - submission succeeds even if email fails
+- Configurable via environment variables:
+  - SENDGRID_API_KEY: SendGrid API key for sending emails
+  - ADMIN_EMAIL: Admin recipient email (defaults to admin@submix.io)
+  - FROM_EMAIL: Sender email address (defaults to noreply@submix.io)
 
-**Note:** Email notification feature requested to send notifications to admins and instructors upon successful course submission.
+**Email Templates:**
+- Admin notification: includes instructor info, course details, and Notion link
+- Instructor confirmation: welcome email with submission summary (requires instructor email field)
 
 ### Branding & Design
 
