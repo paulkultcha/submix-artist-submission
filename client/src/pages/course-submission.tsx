@@ -104,6 +104,11 @@ export default function CourseSubmission() {
 
   // Check if required fields are filled
   const isFormComplete = () => {
+    // Check instructor image FIRST - it's required
+    if (!imageFiles.instructor) {
+      return false;
+    }
+
     const requiredTextFields = [
       formData.firstName,
       formData.lastName,
@@ -130,10 +135,9 @@ export default function CourseSubmission() {
     }
 
     // Check start date
-    if (!formData.startDate) return false;
-
-    // Check instructor image
-    if (!imageFiles.instructor) return false;
+    if (!formData.startDate) {
+      return false;
+    }
 
     // Check conditional fields for Multiple Classes
     if (formData.courseFormat === "Multiple Classes") {
