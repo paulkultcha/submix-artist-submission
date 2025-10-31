@@ -33,9 +33,12 @@ Preferred communication style: Simple, everyday language.
 **Recent Updates (October 31, 2025):**
 - Added image preview and crop/resize tools - users can now upload images of any size and crop/resize them to meet exact dimension requirements (280×280px, 800×280px, 1732×976px)
 - Image cropper maintains correct aspect ratios and automatically resizes to target dimensions
+- **Reduced image cropper size** - Changed modal from max-w-4xl to max-w-3xl and image preview from 60vh to 40vh height to ensure users can see full cropping window and submit button without excessive scrolling
 - Implemented Submix branding: added Submix logo, Aktiv Grotesk font family, and updated color scheme to use Submix orange (#ff4d00) as primary color
 - Updated page header to display "Submix Course Submission" with logo
 - Added Free course checkbox and $10 minimum validation - courses can be marked as free ($0.00) or must cost at least $10.00 with real-time validation feedback
+- **Added validation feedback system** - Comprehensive amber-colored validation summary appears above submit button showing exactly which fields are missing (e.g., "Upload required instructor image", "Enter first name"), providing clear guidance without blocking form interaction
+- **Updated course cost placeholder** - Changed recommended price from $99.99 to $49.99 in greyed-out placeholder text
 
 ### Backend Architecture
 
