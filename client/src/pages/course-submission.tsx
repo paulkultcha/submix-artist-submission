@@ -698,7 +698,7 @@ export default function CourseSubmission() {
                     }}
                     disabled={formData.isFree}
                     className="h-12 pl-8"
-                    placeholder="99.99"
+                    placeholder="49.99"
                     data-testid="input-course-cost"
                   />
                 </div>
@@ -793,8 +793,50 @@ export default function CourseSubmission() {
             />
           </div>
 
+          {/* Validation Summary */}
+          {!isFormComplete() && !isSubmitting && !isSuccess && (
+            <div className="mt-12 p-4 bg-amber-50 dark:bg-amber-950/20 border-l-4 border-amber-500 rounded-md" data-testid="validation-summary">
+              <div className="flex items-start gap-3">
+                <div className="mt-0.5 text-amber-500">
+                  <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                  </svg>
+                </div>
+                <div className="flex-1">
+                  <h3 className="text-sm font-semibold text-amber-800 dark:text-amber-200 mb-2">
+                    Please complete the following to submit:
+                  </h3>
+                  <ul className="text-sm text-amber-700 dark:text-amber-300 space-y-1 list-disc list-inside">
+                    {!imageFiles.instructor && <li>Upload required instructor image (280×280 pixels)</li>}
+                    {!formData.firstName.trim() && <li>Enter first name</li>}
+                    {!formData.lastName.trim() && <li>Enter last name</li>}
+                    {!formData.instructorName.trim() && <li>Enter instructor name</li>}
+                    {!formData.instructorBio.trim() && <li>Enter instructor bio</li>}
+                    {!formData.courseName.trim() && <li>Enter course name</li>}
+                    {!formData.courseDescriptionShort.trim() && <li>Enter short description</li>}
+                    {!formData.courseDescriptionLong.trim() && <li>Enter long description</li>}
+                    {!formData.courseLanguage && <li>Select course language</li>}
+                    {!formData.courseLevel && <li>Select course level</li>}
+                    {!formData.maxStudents && <li>Enter maximum students</li>}
+                    {!formData.courseFormat && <li>Select course format</li>}
+                    {formData.courseFormat === "Multiple Classes" && !formData.numberOfClasses && <li>Enter number of classes</li>}
+                    {formData.courseFormat === "Multiple Classes" && !formData.classesPerWeek && <li>Enter classes per week</li>}
+                    {formData.courseFormat === "Multiple Classes" && formData.weekDays.length === 0 && <li>Select at least one weekday</li>}
+                    {!formData.startDate && <li>Select start date</li>}
+                    {!formData.startTime && <li>Select start time</li>}
+                    {!formData.timezone && <li>Select timezone</li>}
+                    {!formData.courseLength && <li>Enter course length</li>}
+                    {!formData.courseCost && <li>Enter course cost or check Free</li>}
+                    {!formData.payoutOption && <li>Select payout option</li>}
+                    {!formData.payoutDetails.trim() && <li>Enter payout details</li>}
+                  </ul>
+                </div>
+              </div>
+            </div>
+          )}
+
           {/* Submit Button */}
-          <div className="mt-12 flex justify-center">
+          <div className="mt-6 flex justify-center">
             <Button
               type="submit"
               disabled={isSubmitting || isSuccess || !isFormComplete()}

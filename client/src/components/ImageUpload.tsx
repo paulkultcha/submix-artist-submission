@@ -293,7 +293,7 @@ export function ImageUpload({
 
       {/* Crop Modal */}
       <Dialog open={showCropModal} onOpenChange={setShowCropModal}>
-        <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto">
+        <DialogContent className="max-w-3xl max-h-[85vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2">
               <CropIcon className="h-5 w-5" />
@@ -307,7 +307,7 @@ export function ImageUpload({
 
           <div className="space-y-4">
             {imageToCrop && (
-              <div className="flex justify-center bg-muted/30 rounded-md p-4">
+              <div className="flex justify-center bg-muted/30 rounded-md p-3">
                 <ReactCrop
                   crop={crop}
                   onChange={(c) => setCrop(c)}
@@ -320,7 +320,7 @@ export function ImageUpload({
                     alt="Crop preview"
                     src={imageToCrop}
                     onLoad={onImageLoad}
-                    className="max-h-[60vh] w-auto"
+                    className="max-h-[40vh] w-auto"
                   />
                 </ReactCrop>
               </div>
