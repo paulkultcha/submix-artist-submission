@@ -44,12 +44,23 @@ export async function getUncachableNotionClient() {
 export async function createCourseSubmissionInNotion(data: any) {
   const notion = await getUncachableNotionClient();
   
+  console.log('Creating Notion page for course submission:', data.courseName);
+  
+  // Search for the first page we have access to
+  const searchResults = await notion.search({ page_size: 1 });
+  
+  if (!searchResults.results || searchResults.results.length === 0) {
+    throw new Error('No accessible pages found in Notion workspace. Please ensure the Notion integration has access to at least one page.');
+  }
+  
+  const parentPageId = searchResults.results[0].id;
+  console.log('Using parent page ID:', parentPageId);
+  
   // Create a standalone page with all the course submission data
-  // This is more reliable than trying to work with database properties
   const page = await notion.pages.create({
     parent: {
       type: "page_id",
-      page_id: (await notion.search({ page_size: 1 })).results[0].id
+      page_id: parentPageId
     },
     properties: {
       title: {
@@ -369,5 +380,6 @@ export async function createCourseSubmissionInNotion(data: any) {
     ]
   });
 
+  console.log('Notion page created successfully. Page ID:', page.id);
   return page.id;
 }
