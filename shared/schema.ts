@@ -76,13 +76,13 @@ export const insertCourseSubmissionSchema = createInsertSchema(courseSubmissions
   ),
   payoutOption: z.enum(["Stripe", "PayPal", "Other"]),
   payoutDetails: z.string().min(1).max(200),
-  instructorImageUrl: z.string(),
-  courseHeroImageUrl: z.string().optional(),
-  coursePageImageUrl: z.string().optional(),
 }).omit({
   id: true,
   notionPageId: true,
   createdAt: true,
+  instructorImageUrl: true,
+  courseHeroImageUrl: true,
+  coursePageImageUrl: true,
 });
 
 export type InsertCourseSubmission = z.infer<typeof insertCourseSubmissionSchema>;
