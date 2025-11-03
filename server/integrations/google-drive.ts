@@ -56,11 +56,35 @@ export async function uploadImageToDrive(
 ): Promise<string> {
   const drive = await getUncachableGoogleDriveClient();
 
-  // Get the parent folder ID from environment variable
-  const parentFolderId = process.env.GOOGLE_DRIVE_PARENT_FOLDER_ID;
+  // Get or create the parent folder
+  const parentFolderName = process.env.GOOGLE_DRIVE_PARENT_FOLDER_NAME || 'Submix Course Submissions';
   
-  if (!parentFolderId) {
-    throw new Error('GOOGLE_DRIVE_PARENT_FOLDER_ID environment variable is not set');
+  // Search for the parent folder
+  const parentFolderQuery = `name='${parentFolderName}' and mimeType='application/vnd.google-apps.folder' and trashed=false`;
+  const parentFolderResponse = await drive.files.list({
+    q: parentFolderQuery,
+    fields: 'files(id, name)',
+    spaces: 'drive'
+  });
+
+  let parentFolderId: string;
+
+  if (parentFolderResponse.data.files && parentFolderResponse.data.files.length > 0) {
+    // Use existing parent folder
+    parentFolderId = parentFolderResponse.data.files[0].id!;
+  } else {
+    // Create the parent folder
+    const parentFolderMetadata = {
+      name: parentFolderName,
+      mimeType: 'application/vnd.google-apps.folder'
+    };
+
+    const parentFolder = await drive.files.create({
+      requestBody: parentFolderMetadata,
+      fields: 'id'
+    });
+
+    parentFolderId = parentFolder.data.id!;
   }
 
   // Create instructor folder name with date (YYYY-MM-DD format for sorting)

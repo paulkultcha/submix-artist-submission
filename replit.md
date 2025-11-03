@@ -80,10 +80,11 @@ Preferred communication style: Simple, everyday language.
 
 **Google Drive Integration:**
 - Used for storing uploaded course images (instructor photos, hero images, page images)
-- **Folder Structure:** All submissions stored under a parent folder (configured via GOOGLE_DRIVE_PARENT_FOLDER_ID environment variable)
+- **Folder Structure:** All submissions stored under a parent folder called "Submix Course Submissions" (automatically created on first submission)
 - **Organization:** Each instructor submission creates a date-stamped folder: `YYYY-MM-DD - Instructor Name`
 - **Sorting:** Date prefix enables chronological sorting with newest submissions appearing at top when sorted by name
-- OAuth2 authentication via Replit Connectors
+- **Customization:** Parent folder name can be changed via GOOGLE_DRIVE_PARENT_FOLDER_NAME environment variable
+- OAuth2 authentication via Replit Connectors with `drive.file` scope
 - Client initialization with token refresh logic
 - All uploaded images are automatically made publicly accessible (read-only)
 
