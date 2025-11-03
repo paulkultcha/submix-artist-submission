@@ -49,17 +49,18 @@ export async function createCourseSubmissionInNotion(data: any) {
   
   // Search for a database named "Course Submissions"
   const search = await notion.search({
-    query: "Course Submissions",
-    filter: {
-      property: "object",
-      value: "database"
-    }
+    query: "Course Submissions"
   });
 
   let databaseId: string;
 
-  if (search.results.length > 0 && search.results[0].object === 'database') {
-    databaseId = search.results[0].id;
+  // Find a database in the search results (databases are returned as objects with 'database' type)
+  const database = search.results.find((result: any) => 
+    result.object === 'database' || (result as any).type === 'database'
+  );
+  
+  if (database) {
+    databaseId = database.id;
   } else {
     // If no database exists, we'll create pages in the workspace
     // Get the first page to use as parent
@@ -76,7 +77,7 @@ export async function createCourseSubmissionInNotion(data: any) {
     }
 
     // Create a database
-    const database = await notion.databases.create({
+    const newDatabase: any = await notion.databases.create({
       parent: {
         type: "page_id",
         page_id: pages.results[0].id
@@ -103,16 +104,16 @@ export async function createCourseSubmissionInNotion(data: any) {
         "Status": { 
           select: {
             options: [
-              { name: "Pending Review", color: "yellow" },
-              { name: "Approved", color: "green" },
-              { name: "Rejected", color: "red" }
+              { name: "Pending Review", color: "yellow" as const },
+              { name: "Approved", color: "green" as const },
+              { name: "Rejected", color: "red" as const }
             ]
           }
         }
       }
-    });
+    } as any);
 
-    databaseId = database.id;
+    databaseId = newDatabase.id;
   }
 
   // Create the page in the database
