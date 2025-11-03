@@ -56,11 +56,20 @@ export async function uploadImageToDrive(
 ): Promise<string> {
   const drive = await getUncachableGoogleDriveClient();
 
-  // Create or find the instructor's folder
-  const folderName = instructorName.replace(/[^a-zA-Z0-9\s-]/g, '').trim();
+  // Get the parent folder ID from environment variable
+  const parentFolderId = process.env.GOOGLE_DRIVE_PARENT_FOLDER_ID;
   
-  // Search for existing folder
-  const folderQuery = `name='${folderName}' and mimeType='application/vnd.google-apps.folder' and trashed=false`;
+  if (!parentFolderId) {
+    throw new Error('GOOGLE_DRIVE_PARENT_FOLDER_ID environment variable is not set');
+  }
+
+  // Create instructor folder name with date (YYYY-MM-DD format for sorting)
+  const currentDate = new Date().toISOString().split('T')[0]; // YYYY-MM-DD
+  const sanitizedInstructorName = instructorName.replace(/[^a-zA-Z0-9\s-]/g, '').trim();
+  const folderName = `${currentDate} - ${sanitizedInstructorName}`;
+  
+  // Search for existing folder with this exact name in the parent folder
+  const folderQuery = `name='${folderName}' and '${parentFolderId}' in parents and mimeType='application/vnd.google-apps.folder' and trashed=false`;
   const folderResponse = await drive.files.list({
     q: folderQuery,
     fields: 'files(id, name)',
@@ -70,12 +79,14 @@ export async function uploadImageToDrive(
   let folderId: string;
 
   if (folderResponse.data.files && folderResponse.data.files.length > 0) {
+    // Use existing folder if found
     folderId = folderResponse.data.files[0].id!;
   } else {
-    // Create new folder
+    // Create new folder inside the parent folder
     const folderMetadata = {
       name: folderName,
-      mimeType: 'application/vnd.google-apps.folder'
+      mimeType: 'application/vnd.google-apps.folder',
+      parents: [parentFolderId]
     };
 
     const folder = await drive.files.create({
