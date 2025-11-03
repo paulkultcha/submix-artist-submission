@@ -33,12 +33,17 @@ Preferred communication style: Simple, everyday language.
 **Recent Updates (October 31, 2025):**
 - Added image preview and crop/resize tools - users can now upload images of any size and crop/resize them to meet exact dimension requirements (280×280px, 800×280px, 1732×976px)
 - Image cropper maintains correct aspect ratios and automatically resizes to target dimensions
-- **Reduced image cropper size** - Changed modal from max-w-4xl to max-w-3xl and image preview from 60vh to 40vh height to ensure users can see full cropping window and submit button without excessive scrolling
+- **Reduced image cropper size** - Changed modal from max-w-4xl to max-w-2xl and image preview from 60vh to 30vh height to ensure users can see full cropping window and submit button without excessive scrolling
 - Implemented Submix branding: added Submix logo, Aktiv Grotesk font family, and updated color scheme to use Submix orange (#ff4d00) as primary color
-- Updated page header to display "Submix Course Submission" with logo
+- **Logo positioning** - Moved Submix logo to top left corner of the page (previously centered above form title)
 - Added Free course checkbox and $10 minimum validation - courses can be marked as free ($0.00) or must cost at least $10.00 with real-time validation feedback
 - **Added validation feedback system** - Comprehensive amber-colored validation summary appears above submit button showing exactly which fields are missing (e.g., "Upload required instructor image", "Enter first name"), providing clear guidance without blocking form interaction
 - **Updated course cost placeholder** - Changed recommended price from $99.99 to $49.99 in greyed-out placeholder text
+
+**Recent Updates (November 3, 2025):**
+- **Fixed Notion API integration** - Simplified to create standalone pages instead of using database properties (which was causing API validation errors)
+- **Improved Google Drive folder structure** - Images now organized with date-stamped instructor folders for better sorting and management
+- Updated folder naming convention to include submission date (YYYY-MM-DD format) for chronological sorting
 
 ### Backend Architecture
 
@@ -75,14 +80,18 @@ Preferred communication style: Simple, everyday language.
 
 **Google Drive Integration:**
 - Used for storing uploaded course images (instructor photos, hero images, page images)
-- Images organized in subfolders by instructor name
+- **Folder Structure:** All submissions stored under a parent folder (configured via GOOGLE_DRIVE_PARENT_FOLDER_ID environment variable)
+- **Organization:** Each instructor submission creates a date-stamped folder: `YYYY-MM-DD - Instructor Name`
+- **Sorting:** Date prefix enables chronological sorting with newest submissions appearing at top when sorted by name
 - OAuth2 authentication via Replit Connectors
 - Client initialization with token refresh logic
+- All uploaded images are automatically made publicly accessible (read-only)
 
 **Notion Integration:**
-- Course submission data stored as pages in a Notion database
+- Course submission data stored as standalone Notion pages with formatted content
 - OAuth2 authentication via Replit Connectors
-- Each submission creates a new Notion page with all form fields
+- Each submission creates a new Notion page with all form fields organized into sections
+- Pages include emoji icons, callouts, headings, and bullet points for easy reading
 - Notion page ID stored back in database for reference
 
 **Replit Connectors:**
