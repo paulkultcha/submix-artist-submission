@@ -838,11 +838,12 @@ export default function CourseSubmission() {
           )}
 
           {/* Submit Button */}
-          <div className="mt-6 flex justify-center">
+          <div className="mt-8 flex justify-center">
             <Button
               type="submit"
               disabled={isSubmitting || isSuccess || !isFormComplete()}
-              className="h-14 min-w-64 text-base font-semibold"
+              size="lg"
+              className="h-12 min-w-64 text-base font-semibold rounded-lg"
               data-testid="button-submit"
             >
               {isSubmitting ? (
