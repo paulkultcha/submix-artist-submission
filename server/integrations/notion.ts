@@ -44,150 +44,62 @@ export async function getUncachableNotionClient() {
 export async function createCourseSubmissionInNotion(data: any) {
   const notion = await getUncachableNotionClient();
   
-  // First, we need to find or create a database for course submissions
-  // For this implementation, we'll search for an existing database or create pages directly
-  
-  // Search for a database named "Course Submissions"
-  const search = await notion.search({
-    query: "Course Submissions"
-  });
-
-  let databaseId: string;
-
-  // Find a database in the search results (databases are returned as objects with 'database' type)
-  const database = search.results.find((result: any) => 
-    result.object === 'database' || (result as any).type === 'database'
-  );
-  
-  if (database) {
-    databaseId = database.id;
-  } else {
-    // If no database exists, we'll create pages in the workspace
-    // Get the first page to use as parent
-    const pages = await notion.search({
-      filter: {
-        property: "object",
-        value: "page"
-      },
-      page_size: 1
-    });
-
-    if (pages.results.length === 0) {
-      throw new Error("No pages found in Notion workspace. Please create a 'Course Submissions' database first.");
-    }
-
-    // Create a database
-    const newDatabase: any = await notion.databases.create({
-      parent: {
-        type: "page_id",
-        page_id: pages.results[0].id
-      },
-      title: [
-        {
-          type: "text",
-          text: {
-            content: "Course Submissions"
-          }
-        }
-      ],
-      properties: {
-        "Course Name": { title: {} },
-        "Instructor": { rich_text: {} },
-        "First Name": { rich_text: {} },
-        "Last Name": { rich_text: {} },
-        "Email": { email: {} },
-        "Language": { select: {} },
-        "Level": { select: {} },
-        "Format": { select: {} },
-        "Start Date": { date: {} },
-        "Cost": { number: {} },
-        "Status": { 
-          select: {
-            options: [
-              { name: "Pending Review", color: "yellow" as const },
-              { name: "Approved", color: "green" as const },
-              { name: "Rejected", color: "red" as const }
-            ]
-          }
-        }
-      }
-    } as any);
-
-    databaseId = newDatabase.id;
-  }
-
-  // Create the page in the database
+  // Create a standalone page with all the course submission data
+  // This is more reliable than trying to work with database properties
   const page = await notion.pages.create({
     parent: {
-      database_id: databaseId
+      type: "page_id",
+      page_id: (await notion.search({ page_size: 1 })).results[0].id
     },
     properties: {
-      "Course Name": {
+      title: {
         title: [
           {
             text: {
-              content: data.courseName
+              content: `Course Submission: ${data.courseName} - ${data.instructorName}`
             }
           }
         ]
-      },
-      "Instructor": {
-        rich_text: [
-          {
-            text: {
-              content: data.instructorName
-            }
-          }
-        ]
-      },
-      "First Name": {
-        rich_text: [
-          {
-            text: {
-              content: data.firstName
-            }
-          }
-        ]
-      },
-      "Last Name": {
-        rich_text: [
-          {
-            text: {
-              content: data.lastName
-            }
-          }
-        ]
-      },
-      "Language": {
-        select: {
-          name: data.courseLanguage
-        }
-      },
-      "Level": {
-        select: {
-          name: data.courseLevel
-        }
-      },
-      "Format": {
-        select: {
-          name: data.courseFormat
-        }
-      },
-      "Start Date": {
-        date: {
-          start: data.startDate
-        }
-      },
-      "Cost": {
-        number: parseFloat(data.courseCost)
-      },
-      "Status": {
-        select: {
-          name: "Pending Review"
-        }
       }
     },
+    icon: {
+      type: "emoji",
+      emoji: "📚"
+    },
     children: [
+      {
+        object: "block",
+        type: "heading_1",
+        heading_1: {
+          rich_text: [
+            {
+              type: "text",
+              text: {
+                content: data.courseName
+              }
+            }
+          ]
+        }
+      },
+      {
+        object: "block",
+        type: "callout",
+        callout: {
+          rich_text: [
+            {
+              type: "text",
+              text: {
+                content: `Status: Pending Review | Submitted: ${new Date().toLocaleString()}`
+              }
+            }
+          ],
+          icon: {
+            type: "emoji",
+            emoji: "⏳"
+          },
+          color: "yellow_background"
+        }
+      },
       {
         object: "block",
         type: "heading_2",

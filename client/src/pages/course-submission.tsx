@@ -281,16 +281,18 @@ export default function CourseSubmission() {
 
   return (
     <div className="min-h-screen bg-background">
-      <div className="mx-auto max-w-3xl px-6 py-12 md:px-8 md:py-16">
+      {/* Logo in top left */}
+      <div className="px-6 pt-8 md:px-8">
+        <img 
+          src="/logo-submix.png" 
+          alt="Submix Logo" 
+          className="h-12 w-auto"
+        />
+      </div>
+      
+      <div className="mx-auto max-w-3xl px-6 py-8 md:px-8 md:py-12">
         {/* Header */}
         <div className="text-center mb-12">
-          <div className="flex justify-center mb-6">
-            <img 
-              src="/logo-submix.png" 
-              alt="Submix Logo" 
-              className="h-16 w-auto"
-            />
-          </div>
           <h1 className="text-4xl font-bold text-foreground mb-4">
             Submix Course Submission
           </h1>
