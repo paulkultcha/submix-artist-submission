@@ -89,9 +89,10 @@ Preferred communication style: Simple, everyday language.
 - All uploaded images are automatically made publicly accessible (read-only)
 
 **Notion Integration:**
-- Course submission data stored as standalone Notion pages at workspace root with formatted content
+- Course submission data stored as standalone Notion pages in Submix Teamspace with formatted content
 - **Page Naming:** Date-prefixed titles in format `YYYY-MM-DD - Instructor Name - Course Name` for chronological sorting
-- **Organization:** All submissions are separate, standalone pages (not nested) with newest first when sorted by name
+- **Organization:** All submissions created as child pages of Submix Teamspace Home (page ID: 29c6be686796813cba8fda7c3854a195)
+- **Sorting:** Pages are separate (not nested under each other) with newest first when sorted by name
 - OAuth2 authentication via Replit Connectors
 - Each submission creates a new Notion page with all form fields organized into sections
 - Pages include emoji icons, callouts, headings, and bullet points for easy reading

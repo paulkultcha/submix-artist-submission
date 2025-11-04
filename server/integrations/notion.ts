@@ -49,12 +49,15 @@ export async function createCourseSubmissionInNotion(data: any) {
   
   console.log('Creating Notion page for course submission:', data.courseName, 'on', submissionDate);
   
-  // Create a standalone page in the workspace root with date prefix
+  // Submix Teamspace Home page ID
+  const teamspacePageId = '29c6be686796813cba8fda7c3854a195';
+  
+  // Create a standalone page in the Submix teamspace with date prefix
   // This ensures all submissions are separate pages that can be sorted by date
   const page = await notion.pages.create({
     parent: {
-      type: "workspace",
-      workspace: true
+      type: "page_id",
+      page_id: teamspacePageId
     },
     properties: {
       title: {
