@@ -44,30 +44,24 @@ export async function getUncachableNotionClient() {
 export async function createCourseSubmissionInNotion(data: any) {
   const notion = await getUncachableNotionClient();
   
-  console.log('Creating Notion page for course submission:', data.courseName);
+  // Format date as YYYY-MM-DD for sorting (newest first when sorted by name)
+  const submissionDate = new Date().toISOString().split('T')[0];
   
-  // Search for the first page we have access to
-  const searchResults = await notion.search({ page_size: 1 });
+  console.log('Creating Notion page for course submission:', data.courseName, 'on', submissionDate);
   
-  if (!searchResults.results || searchResults.results.length === 0) {
-    throw new Error('No accessible pages found in Notion workspace. Please ensure the Notion integration has access to at least one page.');
-  }
-  
-  const parentPageId = searchResults.results[0].id;
-  console.log('Using parent page ID:', parentPageId);
-  
-  // Create a standalone page with all the course submission data
+  // Create a standalone page in the workspace root with date prefix
+  // This ensures all submissions are separate pages that can be sorted by date
   const page = await notion.pages.create({
     parent: {
-      type: "page_id",
-      page_id: parentPageId
+      type: "workspace",
+      workspace: true
     },
     properties: {
       title: {
         title: [
           {
             text: {
-              content: `Course Submission: ${data.courseName} - ${data.instructorName}`
+              content: `${submissionDate} - ${data.instructorName} - ${data.courseName}`
             }
           }
         ]
